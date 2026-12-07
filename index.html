@@ -1,134 +1,264 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ITACHI MEDIA</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header>
+
         <h2>ITACHI <span>MEDIA</span></h2>
 
         <!-- LANGUAGE MENU -->
         <div class="language-menu">
 
-            <button class="language-btn" onclick="toggleLanguageMenu()">
+            <button
+                type="button"
+                class="language-btn"
+                onclick="toggleLanguageMenu()">
+
                 🌐 <span id="selectedLanguage">🇬🇧 English</span>
                 <span id="languageArrow">▼</span>
+
             </button>
 
             <div class="language-options" id="languageOptions">
 
-                <button onclick="selectLanguage('tkm', '🇹🇲 Türkmençe')">
+                <button type="button"
+                    onclick="selectLanguage('tkm', '🇹🇲 Türkmençe')">
                     🇹🇲 Türkmençe
                 </button>
 
-                <button onclick="selectLanguage('uzb', '🇺🇿 O‘zbekcha')">
+                <button type="button"
+                    onclick="selectLanguage('uzb', '🇺🇿 O‘zbekcha')">
                     🇺🇿 O‘zbekcha
                 </button>
 
-                <button onclick="selectLanguage('tur', '🇹🇷 Türkçe')">
+                <button type="button"
+                    onclick="selectLanguage('tur', '🇹🇷 Türkçe')">
                     🇹🇷 Türkçe
                 </button>
 
-                <button onclick="selectLanguage('rus', '🇷🇺 Русский')">
+                <button type="button"
+                    onclick="selectLanguage('rus', '🇷🇺 Русский')">
                     🇷🇺 Русский
                 </button>
 
-                <button onclick="selectLanguage('eng', '🇬🇧 English')">
+                <button type="button"
+                    onclick="selectLanguage('eng', '🇬🇧 English')">
                     🇬🇧 English
                 </button>
 
             </div>
+
         </div>
 
-        <button>☰</button>
+        <button type="button" class="menu-btn">☰</button>
+
     </header>
 
+    <!-- MAIN -->
     <main>
 
         <!-- HERO -->
         <section class="hero">
-            <h1 id="welcomeText">WELCOME TO<br>ITACHI MEDIA</h1>
-            <p id="heroText">Music • Anime • Movies</p>
-            <button id="exploreBtn">EXPLORE NOW</button>
+
+            <h1 id="welcomeText">
+                WELCOME TO<br>ITACHI MEDIA
+            </h1>
+
+            <p id="heroText">
+                Music • Anime • Movies
+            </p>
+
+            <button
+                type="button"
+                id="exploreBtn"
+                onclick="openMusic()">
+
+                EXPLORE NOW
+
+            </button>
+
         </section>
 
         <!-- COLLECTION -->
         <section class="content">
-            <h2 id="collectionTitle">Our Collection</h2>
+
+            <h2 id="collectionTitle">
+                Our Collection
+            </h2>
 
             <div class="cards">
 
                 <div class="card" onclick="openMusic()">
-                    <img src="images/Music.jpg" alt="MUSIC">
+                    <img src="Music.jpg" alt="MUSIC">
                 </div>
 
                 <div class="card">
-                    <img src="images/Anime.jpg" alt="ANIME">
+                    <img src="Anime.jpg" alt="ANIME">
                 </div>
 
                 <div class="card" onclick="openVideos()">
-                    <img src="images/Videos.jpg" alt="VIDEOS">
+                    <img src="Videos.jpg" alt="VIDEOS">
                 </div>
 
                 <div class="card" onclick="openMovies()">
-                    <img src="images/Kino.jpg" alt="KINO">
+                    <img src="Kino.jpg" alt="KINO">
                 </div>
 
             </div>
+
         </section>
 
         <!-- MUSIC -->
-        <section class="content music-section"
-            id="musicSection" style="display:none;">
+        <section
+            class="content music-section"
+            id="musicSection"
+            style="display: none;">
 
             <h2 id="musicTitle">🎵 ITACHI MUSIC</h2>
 
             <div class="search-box">
+
                 <span>🔍</span>
+
                 <input
                     type="text"
                     id="musicSearch"
-                    placeholder="Search your favorite music..."
-                >
-                <button onclick="clearSearch()">✕</button>
+                    placeholder="Search your favorite music...">
+
+                <button
+                    type="button"
+                    onclick="clearSearch()">
+                    ✕
+                </button>
+
             </div>
 
             <p id="searchMessage"></p>
+
+            <!-- NEW MUSIC PLAYER -->
+            <div class="music-player">
+
+                <div class="player-cover">
+                    <img
+                        src="Music.jpg"
+                        id="playerImage"
+                        alt="Music Cover">
+                </div>
+
+                <h3 id="playerSongTitle">
+                    ITACHI MUSIC
+                </h3>
+
+                <p id="playerArtist">
+                    Now Playing
+                </p>
+
+                <div class="player-progress">
+
+                    <span id="currentTime">0:00</span>
+
+                    <input
+                        type="range"
+                        id="progressBar"
+                        value="0"
+                        min="0"
+                        max="100">
+
+                    <span id="duration">0:00</span>
+
+                </div>
+
+                <div class="player-controls">
+
+                    <button type="button" id="prevBtn">
+                        ⏮
+                    </button>
+
+                    <button type="button" id="playBtn">
+                        ▶
+                    </button>
+
+                    <button type="button" id="nextBtn">
+                        ⏭
+                    </button>
+
+                </div>
+
+                <div class="volume-control">
+
+                    🔊
+
+                    <input
+                        type="range"
+                        id="volumeBar"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="1">
+
+                </div>
+
+            </div>
+
             <div id="musicList"></div>
 
         </section>
 
         <!-- VIDEOS -->
-        <section class="content"
-            id="videoSection" style="display:none;">
+        <section
+            class="content"
+            id="videoSection"
+            style="display: none;">
 
-            <h2 id="videoTitle">📹 ITACHI VIDEOS</h2>
+            <h2 id="videoTitle">
+                📹 ITACHI VIDEOS
+            </h2>
 
             <div class="search-box">
+
                 <span>🔍</span>
+
                 <input
                     type="text"
                     id="videoSearch"
-                    placeholder="Search your videos..."
-                >
-                <button onclick="clearVideoSearch()">✕</button>
+                    placeholder="Search your videos...">
+
+                <button
+                    type="button"
+                    onclick="clearVideoSearch()">
+                    ✕
+                </button>
+
             </div>
 
             <p id="videoSearchMessage"></p>
+
             <div id="videoList"></div>
 
         </section>
 
         <!-- KINO -->
-        <section class="content"
-            id="movieSection" style="display:none;">
+        <section
+            class="content"
+            id="movieSection"
+            style="display: none;">
 
-            <h2 id="movieTitle">🎬 ITACHI KINO</h2>
+            <h2 id="movieTitle">
+                🎬 ITACHI KINO
+            </h2>
+
             <div id="movieList"></div>
 
         </section>
@@ -136,10 +266,15 @@
     </main>
 
     <!-- FOOTER -->
-    <footer id="footerText">
-        © 2026 ITACHI UCHIHA MEDIA
+    <footer>
+
+        <p>© 2026 <span>ITACHI UCHIHA MEDIA</span></p>
+
+        <p>All Rights Reserved</p>
+
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
