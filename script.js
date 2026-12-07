@@ -266,8 +266,9 @@ function loadSong(index, autoPlay = false) {
 
     const song = songs[index];
 
-    // MP3 faýly index.html bilen bir papkada
-    audio.src = encodeURIComponent(song.file);
+    // MP3 faýly esasy papkadan açmak
+    audio.src = "./" + encodeURIComponent(song.file);
+    audio.load();
 
     playerSongTitle.textContent = song.name;
     playerArtist.textContent = song.artist || "Unknown Artist";
@@ -304,15 +305,12 @@ function selectSong(index) {
 
 function playAudio() {
 
-    if (!audio.src) {
-        loadSong(currentSongIndex);
-    }
-
     audio.play().then(() => {
         playBtn.textContent = "Ⅱ";
     }).catch(error => {
         console.log("Audio error:", error);
         playBtn.textContent = "▶";
+        alert("Aýdym açylmady. MP3 faýlynyň adyny we salgysyny barla.");
     });
 }
 
@@ -398,7 +396,7 @@ audio.addEventListener("ended", function() {
 // ==============================
 
 audio.addEventListener("error", function() {
-    console.log("MP3 faýly tapylmady. Faýlyň adyny we ýerleşýän ýerini barla.");
+    console.log("MP3 error:", audio.error);
 });
 
 // ==============================
