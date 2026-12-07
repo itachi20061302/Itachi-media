@@ -1,4 +1,8 @@
 
+/* ==============================
+   GENERAL
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,34 +10,108 @@
 }
 
 body {
-    background: #080808;
+    background: #080808 url("itachi.jpg") center / cover fixed no-repeat;
     color: white;
     font-family: Arial, sans-serif;
 }
+
+/* ==============================
+   HEADER
+============================== */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding: 20px;
     background: #111;
 }
 
 header h2 {
     letter-spacing: 2px;
+    font-size: 20px;
 }
 
-header span {
+header h2 span {
     color: #e50914;
 }
 
-header button {
+/* ==============================
+   LANGUAGE MENU
+============================== */
+
+.language-menu {
+    position: relative;
+}
+
+.language-btn {
+    background: linear-gradient(135deg, #350008, #100000);
+    color: white;
+    border: 1px solid #ff0015;
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 0 12px #ff001555;
+    cursor: pointer;
+}
+
+#selectedLanguage {
+    color: white;
+}
+
+#languageArrow {
+    color: #ff0015;
+    margin-left: 5px;
+}
+
+.language-options {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 170px;
+    background: #100000;
+    border: 1px solid #ff0015;
+    border-radius: 12px;
+    padding: 7px;
+    z-index: 9999;
+    box-shadow: 0 0 20px #ff001588;
+}
+
+.language-options.show {
+    display: block;
+}
+
+.language-options button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.language-options button:active {
+    background: #79000b;
+}
+
+header > button {
     background: #e50914;
     color: white;
     border: none;
     padding: 10px 16px;
     border-radius: 6px;
+    cursor: pointer;
 }
+
+/* ==============================
+   HERO
+============================== */
 
 .hero {
     min-height: 550px;
@@ -43,7 +121,7 @@ header button {
     align-items: center;
     text-align: center;
     padding: 30px 15px;
-    background: linear-gradient(#0008, #000b), url("images/itachi.jpg");
+    background-image: url("Glawny.jpg");
     background-size: cover;
     background-position: center;
 }
@@ -65,7 +143,12 @@ header button {
     border: none;
     padding: 14px 25px;
     border-radius: 5px;
+    cursor: pointer;
 }
+
+/* ==============================
+   CONTENT
+============================== */
 
 .content {
     padding: 30px 20px;
@@ -104,68 +187,9 @@ header button {
     transform: scale(0.96);
 }
 
-footer {
-    background: #111;
-    text-align: center;
-    padding: 25px;
-    color: #888;
-}
-
-/* MUSIC SECTION */
-
-.music-section {
-    padding: 25px 15px;
-}
-
-.music-card {
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(circle at top, #350008, #100000 55%, #050505);
-    border: 1px solid #ff0015;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 22px 0;
-    box-shadow: 0 0 18px #ff001544, inset 0 0 20px #ff001511;
-}
-
-.music-card h3 {
-    color: white;
-    text-align: center;
-    font-size: 18px;
-    padding: 16px 10px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #250006, #65000b, #250006);
-    border: 1px solid #ff0015;
-    text-shadow: 0 0 10px red;
-}
-
-.music-card audio {
-    display: block;
-    width: 100%;
-    height: 48px;
-    margin: 15px 0 20px;
-}
-
-.download-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: 2px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #79000b, #ed0015);
-    box-shadow: 0 0 15px #ff001566;
-}
-
-.download-btn:active {
-    transform: scale(0.97);
-}
-
-/* SEARCH */
+/* ==============================
+   SEARCH
+============================== */
 
 .search-box {
     display: flex;
@@ -203,6 +227,7 @@ footer {
     border: none;
     border-radius: 7px;
     padding: 9px 12px;
+    cursor: pointer;
 }
 
 #searchMessage,
@@ -213,10 +238,251 @@ footer {
     margin-bottom: 12px;
 }
 
-/* VIDEO PLAYER */
+/* ==============================
+   NEW MUSIC PLAYER
+============================== */
+
+.music-player {
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: radial-gradient(circle at top, #350008, #100000 60%, #050505);
+    border: 1px solid #ff0015;
+    border-radius: 25px;
+    box-shadow: 0 0 25px #ff001566,
+                inset 0 0 25px #ff001522;
+}
+
+.player-cover {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 22px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #ff0015;
+    box-shadow: 0 0 25px #ff001588;
+}
+
+.player-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#playerSongTitle {
+    color: white;
+    font-size: 21px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px red;
+}
+
+#playerArtist {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.player-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.player-progress span {
+    color: #ff4050;
+    font-size: 12px;
+    min-width: 35px;
+}
+
+.player-progress input {
+    flex: 1;
+    min-width: 0;
+    accent-color: #ff0015;
+    cursor: pointer;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.player-controls button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #ff0015;
+    border-radius: 50%;
+    background: #250006;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #ff001555;
+    transition: 0.2s;
+}
+
+.player-controls button:active {
+    transform: scale(0.9);
+    background: #b50919;
+}
+
+.player-controls #playBtn {
+    width: 65px;
+    height: 65px;
+    font-size: 25px;
+    background: linear-gradient(135deg, #ff0015, #79000b);
+    box-shadow: 0 0 20px #ff0015;
+}
+
+.volume-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #ff4050;
+    margin-top: 20px;
+}
+
+.volume-control input {
+    width: 120px;
+    accent-color: #ff0015;
+    cursor: pointer;
+}
+
+/* ==============================
+   MUSIC LIST
+============================== */
+
+.music-card {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #350008, #100000 55%, #050505);
+    border: 1px solid #ff0015;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 22px 0;
+    box-shadow: 0 0 18px #ff001544, inset 0 0 20px #ff001511;
+}
+
+.music-card h3 {
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    padding: 16px 10px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #250006, #65000b, #250006);
+    border: 1px solid #ff0015;
+    text-shadow: 0 0 10px red;
+}
+
+.download-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #79000b, #ed0015);
+    box-shadow: 0 0 15px #ff001566;
+    cursor: pointer;
+}
+
+.download-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==============================
+   VIDEO PLAYER
+============================== */
 
 .music-card video {
     display: block;
     width: 100%;
     border-radius: 12px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 40px;
+    background: linear-gradient(180deg, #080808, #1a0000);
+    border-top: 1px solid #ff0015;
+    box-shadow: 0 -5px 20px #ff001533;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px #ff0015;
+    margin: 7px 0;
+}
+
+footer p span {
+    color: #ff0015;
+    font-weight: bold;
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 400px) {
+
+    header {
+        padding: 12px 8px;
+        gap: 6px;
+    }
+
+    header h2 {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .language-btn {
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    header > button {
+        padding: 9px 11px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .content {
+        padding: 25px 12px;
+    }
+
+    .music-card {
+        padding: 12px;
+    }
+
+    .music-player {
+        padding: 20px 12px;
+    }
+
+    .player-cover {
+        width: 160px;
+        height: 160px;
+    }
+
+    .player-controls {
+        gap: 17px;
+    }
 }
