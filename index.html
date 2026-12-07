@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITACHI MEDIA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>ITACHI <span>MEDIA</span></h2>
+
+        <!-- LANGUAGE MENU -->
+        <div class="language-menu">
+
+            <button class="language-btn" onclick="toggleLanguageMenu()">
+                🌐 <span id="selectedLanguage">🇬🇧 English</span>
+                <span id="languageArrow">▼</span>
+            </button>
+
+            <div class="language-options" id="languageOptions">
+
+                <button onclick="selectLanguage('tkm', '🇹🇲 Türkmençe')">
+                    🇹🇲 Türkmençe
+                </button>
+
+                <button onclick="selectLanguage('uzb', '🇺🇿 O‘zbekcha')">
+                    🇺🇿 O‘zbekcha
+                </button>
+
+                <button onclick="selectLanguage('tur', '🇹🇷 Türkçe')">
+                    🇹🇷 Türkçe
+                </button>
+
+                <button onclick="selectLanguage('rus', '🇷🇺 Русский')">
+                    🇷🇺 Русский
+                </button>
+
+                <button onclick="selectLanguage('eng', '🇬🇧 English')">
+                    🇬🇧 English
+                </button>
+
+            </div>
+        </div>
+
+        <button>☰</button>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1 id="welcomeText">WELCOME TO<br>ITACHI MEDIA</h1>
+            <p id="heroText">Music • Anime • Movies</p>
+            <button id="exploreBtn">EXPLORE NOW</button>
+        </section>
+
+        <!-- COLLECTION -->
+        <section class="content">
+            <h2 id="collectionTitle">Our Collection</h2>
+
+            <div class="cards">
+
+                <div class="card" onclick="openMusic()">
+                    <img src="images/Music.jpg" alt="MUSIC">
+                </div>
+
+                <div class="card">
+                    <img src="images/Anime.jpg" alt="ANIME">
+                </div>
+
+                <div class="card" onclick="openVideos()">
+                    <img src="images/Videos.jpg" alt="VIDEOS">
+                </div>
+
+                <div class="card" onclick="openMovies()">
+                    <img src="images/Kino.jpg" alt="KINO">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MUSIC -->
+        <section class="content music-section"
+            id="musicSection" style="display:none;">
+
+            <h2 id="musicTitle">🎵 ITACHI MUSIC</h2>
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="musicSearch"
+                    placeholder="Search your favorite music..."
+                >
+                <button onclick="clearSearch()">✕</button>
+            </div>
+
+            <p id="searchMessage"></p>
+            <div id="musicList"></div>
+
+        </section>
+
+        <!-- VIDEOS -->
+        <section class="content"
+            id="videoSection" style="display:none;">
+
+            <h2 id="videoTitle">📹 ITACHI VIDEOS</h2>
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="videoSearch"
+                    placeholder="Search your videos..."
+                >
+                <button onclick="clearVideoSearch()">✕</button>
+            </div>
+
+            <p id="videoSearchMessage"></p>
+            <div id="videoList"></div>
+
+        </section>
+
+        <!-- KINO -->
+        <section class="content"
+            id="movieSection" style="display:none;">
+
+            <h2 id="movieTitle">🎬 ITACHI KINO</h2>
+            <div id="movieList"></div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footerText">
+        © 2026 ITACHI UCHIHA MEDIA
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
