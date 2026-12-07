@@ -8,7 +8,7 @@ console.log("ITACHI MEDIA READY!");
 const songs = [
     {
         name: "Егор Крид - Malo",
-        file: "Егор Крид - Malo.mp3",
+        file: "Егор%20Крид%20-%20Malo.mp3",
         artist: "Егор Крид",
         image: "Music.jpg"
     }
@@ -113,6 +113,7 @@ const translations = {
 
 const musicSearch = document.getElementById("musicSearch");
 const videoSearch = document.getElementById("videoSearch");
+
 const searchMessage = document.getElementById("searchMessage");
 const videoSearchMessage = document.getElementById("videoSearchMessage");
 
@@ -133,10 +134,12 @@ const currentTimeText = document.getElementById("currentTime");
 const durationText = document.getElementById("duration");
 
 // ==============================
-// AUDIO PLAYER
+// AUDIO
 // ==============================
 
 const audio = new Audio();
+
+audio.volume = 1;
 
 let currentSongIndex = 0;
 
@@ -145,7 +148,6 @@ let currentSongIndex = 0;
 // ==============================
 
 function toggleLanguageMenu() {
-
     const menu = document.getElementById("languageOptions");
     const arrow = document.getElementById("languageArrow");
 
@@ -156,7 +158,6 @@ function toggleLanguageMenu() {
 }
 
 function selectLanguage(language, name) {
-
     document.getElementById("selectedLanguage").textContent = name;
 
     document.getElementById("languageOptions").classList.remove("show");
@@ -165,19 +166,14 @@ function selectLanguage(language, name) {
     changeLanguage(language);
 }
 
-// ==============================
-// CHANGE LANGUAGE
-// ==============================
-
 function changeLanguage(language) {
-
     const t = translations[language];
 
     if (!t) return;
 
     currentLanguage = language;
 
-    document.getElementById("welcomeText").innerHTML = t.welcome;
+    document.getElementById("welcomeText").textContent = t.welcome;
     document.getElementById("heroText").textContent = t.hero;
     document.getElementById("exploreBtn").textContent = t.explore;
     document.getElementById("collectionTitle").textContent = t.collection;
@@ -188,12 +184,6 @@ function changeLanguage(language) {
     musicSearch.placeholder = t.musicSearch;
     videoSearch.placeholder = t.videoSearch;
 
-    document.querySelectorAll("footer p").forEach((p, index) => {
-        if (index === 0) {
-            p.innerHTML = "© 2026 <span>ITACHI UCHIHA MEDIA</span>";
-        }
-    });
-
     document.querySelectorAll(".download-btn").forEach(btn => {
         btn.textContent = t.download;
     });
@@ -203,14 +193,29 @@ function changeLanguage(language) {
 }
 
 // ==============================
-// MUSIC OPEN
+// OPEN SECTIONS
 // ==============================
 
 function openMusic() {
-
     document.getElementById("musicSection").style.display = "block";
 
     document.getElementById("musicSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openVideos() {
+    document.getElementById("videoSection").style.display = "block";
+
+    document.getElementById("videoSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openMovies() {
+    document.getElementById("movieSection").style.display = "block";
+
+    document.getElementById("movieSection").scrollIntoView({
         behavior: "smooth"
     });
 }
@@ -220,14 +225,11 @@ function openMusic() {
 // ==============================
 
 function showMusicList() {
-
     musicList.innerHTML = "";
 
     songs.forEach((song, index) => {
-
         musicList.innerHTML += `
             <div class="music-card">
-
                 <h3>🎵 ${song.name}</h3>
 
                 <button
@@ -238,7 +240,6 @@ function showMusicList() {
                     PLAY SONG ▶
 
                 </button>
-
             </div>
         `;
     });
@@ -251,7 +252,6 @@ showMusicList();
 // ==============================
 
 function loadSong(index, autoPlay = false) {
-
     if (songs.length === 0) return;
 
     if (index < 0) {
@@ -266,13 +266,12 @@ function loadSong(index, autoPlay = false) {
 
     const song = songs[index];
 
-    // MP3 faýly esasy papkadan açmak
-    audio.src = "./" + encodeURIComponent(song.file);
+    audio.src = "./" + song.file;
     audio.load();
 
     playerSongTitle.textContent = song.name;
-    playerArtist.textContent = song.artist || "Unknown Artist";
-    playerImage.src = song.image || "Music.jpg";
+    playerArtist.textContent = song.artist;
+    playerImage.src = "./" + song.image;
 
     progressBar.value = 0;
     currentTimeText.textContent = "0:00";
@@ -290,7 +289,6 @@ function loadSong(index, autoPlay = false) {
 // ==============================
 
 function selectSong(index) {
-
     loadSong(index, true);
 
     document.querySelector(".music-player").scrollIntoView({
@@ -304,22 +302,22 @@ function selectSong(index) {
 // ==============================
 
 function playAudio() {
-
-    audio.play().then(() => {
-        playBtn.textContent = "Ⅱ";
-    }).catch(error => {
-        console.log("Audio error:", error);
-        playBtn.textContent = "▶";
-        alert("Aýdym açylmady. MP3 faýlynyň adyny we salgysyny barla.");
-    });
+    audio.play()
+        .then(() => {
+            playBtn.textContent = "Ⅱ";
+        })
+        .catch(error => {
+            console.log("Audio error:", error);
+            playBtn.textContent = "▶";
+            alert("Aýdym açylmady. Interneti we MP3 salgysyny barla.");
+        });
 }
 
 // ==============================
-// PLAY / PAUSE BUTTON
+// PLAY / PAUSE
 // ==============================
 
 playBtn.addEventListener("click", function() {
-
     if (audio.paused) {
         playAudio();
     } else {
@@ -329,16 +327,12 @@ playBtn.addEventListener("click", function() {
 });
 
 // ==============================
-// NEXT SONG
+// NEXT / PREVIOUS
 // ==============================
 
 nextBtn.addEventListener("click", function() {
     loadSong(currentSongIndex + 1, true);
 });
-
-// ==============================
-// PREVIOUS SONG
-// ==============================
 
 prevBtn.addEventListener("click", function() {
     loadSong(currentSongIndex - 1, true);
@@ -353,22 +347,27 @@ audio.addEventListener("loadedmetadata", function() {
 });
 
 audio.addEventListener("timeupdate", function() {
-
     if (audio.duration) {
         progressBar.value =
             (audio.currentTime / audio.duration) * 100;
     }
 
-    currentTimeText.textContent =
-        formatTime(audio.currentTime);
+    currentTimeText.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener("ended", function() {
+    loadSong(currentSongIndex + 1, true);
+});
+
+audio.addEventListener("error", function() {
+    console.log("MP3 error:", audio.error);
 });
 
 // ==============================
-// SEEK MUSIC
+// PROGRESS
 // ==============================
 
 progressBar.addEventListener("input", function() {
-
     if (audio.duration) {
         audio.currentTime =
             (progressBar.value / 100) * audio.duration;
@@ -384,31 +383,14 @@ volumeBar.addEventListener("input", function() {
 });
 
 // ==============================
-// AUTO NEXT SONG
-// ==============================
-
-audio.addEventListener("ended", function() {
-    loadSong(currentSongIndex + 1, true);
-});
-
-// ==============================
-// AUDIO ERROR
-// ==============================
-
-audio.addEventListener("error", function() {
-    console.log("MP3 error:", audio.error);
-});
-
-// ==============================
 // TIME FORMAT
 // ==============================
 
 function formatTime(seconds) {
-
     if (!Number.isFinite(seconds)) return "0:00";
 
-    let min = Math.floor(seconds / 60);
-    let sec = Math.floor(seconds % 60);
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
 
     return min + ":" + String(sec).padStart(2, "0");
 }
@@ -418,16 +400,14 @@ function formatTime(seconds) {
 // ==============================
 
 musicSearch.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
 
-    let value = this.value.toLowerCase();
-
-    let cards = document.querySelectorAll("#musicList .music-card");
+    const cards = document.querySelectorAll("#musicList .music-card");
 
     let found = 0;
 
     cards.forEach(card => {
-
-        let name = card.querySelector("h3").textContent.toLowerCase();
+        const name = card.querySelector("h3").textContent.toLowerCase();
 
         if (name.includes(value)) {
             card.style.display = "block";
@@ -454,20 +434,7 @@ function clearSearch() {
 }
 
 // ==============================
-// VIDEOS OPEN
-// ==============================
-
-function openVideos() {
-
-    document.getElementById("videoSection").style.display = "block";
-
-    document.getElementById("videoSection").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-// ==============================
-// VIDEO PLAYER
+// VIDEOS
 // ==============================
 
 const videos = [
@@ -478,16 +445,13 @@ const videos = [
 const videoList = document.getElementById("videoList");
 
 videos.forEach(video => {
-
     videoList.innerHTML += `
         <div class="music-card">
-
             <h3>📹 ${video}</h3>
 
             <video controls width="100%">
                 <source src="videos/${video}" type="video/mp4">
             </video>
-
         </div>
     `;
 });
@@ -497,16 +461,14 @@ videos.forEach(video => {
 // ==============================
 
 videoSearch.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
 
-    let value = this.value.toLowerCase();
-
-    let cards = document.querySelectorAll("#videoList .music-card");
+    const cards = document.querySelectorAll("#videoList .music-card");
 
     let found = 0;
 
     cards.forEach(card => {
-
-        let name = card.querySelector("h3").textContent.toLowerCase();
+        const name = card.querySelector("h3").textContent.toLowerCase();
 
         if (name.includes(value)) {
             card.style.display = "block";
@@ -533,22 +495,11 @@ function clearVideoSearch() {
 }
 
 // ==============================
-// MOVIES OPEN
-// ==============================
-
-function openMovies() {
-
-    document.getElementById("movieSection").style.display = "block";
-
-    document.getElementById("movieSection").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-// ==============================
 // FIRST SONG
 // ==============================
 
 if (songs.length > 0) {
     loadSong(0);
 }
+
+console.log("ITACHI MEDIA ALL SYSTEMS READY!");
