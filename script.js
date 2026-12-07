@@ -35,7 +35,8 @@ const translations = {
         musicNotFound: "Aýdym tapylmady!",
         videoNotFound: "Wideo tapylmady!",
         musicFound: "aýdym tapyldy",
-        videoFound: "wideo tapyldy"
+        videoFound: "wideo tapyldy",
+        play: "DIŇLE ▶"
     },
 
     uzb: {
@@ -52,7 +53,8 @@ const translations = {
         musicNotFound: "Musiqa topilmadi!",
         videoNotFound: "Video topilmadi!",
         musicFound: "ta musiqa topildi",
-        videoFound: "ta video topildi"
+        videoFound: "ta video topildi",
+        play: "TINGLASH ▶"
     },
 
     tur: {
@@ -69,7 +71,8 @@ const translations = {
         musicNotFound: "Müzik bulunamadı!",
         videoNotFound: "Video bulunamadı!",
         musicFound: "müzik bulundu",
-        videoFound: "video bulundu"
+        videoFound: "video bulundu",
+        play: "DİNLE ▶"
     },
 
     rus: {
@@ -86,7 +89,8 @@ const translations = {
         musicNotFound: "Музыка не найдена!",
         videoNotFound: "Видео не найдено!",
         musicFound: "музыка найдена",
-        videoFound: "видео найдено"
+        videoFound: "видео найдено",
+        play: "СЛУШАТЬ ▶"
     },
 
     eng: {
@@ -103,7 +107,8 @@ const translations = {
         musicNotFound: "Music not found!",
         videoNotFound: "Video not found!",
         musicFound: "music found",
-        videoFound: "video found"
+        videoFound: "video found",
+        play: "PLAY SONG ▶"
     }
 };
 
@@ -185,7 +190,13 @@ function changeLanguage(language) {
     videoSearch.placeholder = t.videoSearch;
 
     document.querySelectorAll(".download-btn").forEach(btn => {
-        btn.textContent = t.download;
+        if (btn.dataset.type === "download") {
+            btn.textContent = t.download;
+        }
+
+        if (btn.dataset.type === "play") {
+            btn.textContent = t.play;
+        }
     });
 
     musicSearch.dispatchEvent(new Event("input"));
@@ -221,7 +232,7 @@ function openMovies() {
 }
 
 // ==============================
-// MUSIC LIST + DOWNLOAD
+// MUSIC LIST
 // ==============================
 
 function showMusicList() {
@@ -230,27 +241,74 @@ function showMusicList() {
     songs.forEach((song, index) => {
         musicList.innerHTML += `
             <div class="music-card">
+
                 <h3>🎵 ${song.name}</h3>
 
                 <button
                     type="button"
                     class="download-btn"
+                    data-type="play"
                     onclick="selectSong(${index})">
-                    PLAY SONG ▶
+                    ${translations[currentLanguage].play}
                 </button>
 
-                <a
+                <button
+                    type="button"
                     class="download-btn"
-                    href="./${song.file}"
-                    download="${song.name}.mp3">
+                    data-type="download"
+                    onclick="downloadSong(${index})">
                     ${translations[currentLanguage].download}
-                </a>
+                </button>
+
             </div>
         `;
     });
 }
 
 showMusicList();
+
+// ==============================
+// DOWNLOAD SONG
+// ==============================
+
+async function downloadSong(index) {
+    const song = songs[index];
+
+    const url = new URL(
+        "./" + song.file,
+        window.location.href
+    );
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("MP3 file not found");
+        }
+
+        const blob = await response.blob();
+
+        const blobURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = blobURL;
+        link.download = song.name + ".mp3";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(blobURL);
+        }, 15000);
+
+    } catch (error) {
+        console.log("Download error:", error);
+
+        alert("Aýdym ýüklenmedi. Interneti barla.");
+    }
+}
 
 // ==============================
 // LOAD SONG
