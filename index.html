@@ -147,7 +147,7 @@
 
             <p id="searchMessage"></p>
 
-            <!-- NEW MUSIC PLAYER -->
+            <!-- MUSIC PLAYER -->
             <div class="music-player">
 
                 <div class="player-cover">
@@ -212,7 +212,30 @@
 
             </div>
 
-            <div id="musicList"></div>
+            <!-- SONG LIST -->
+            <div id="musicList">
+
+                <div class="music-item">
+
+                    <img src="Music.jpg" alt="Malo">
+
+                    <div>
+                        <h3>Егор Крид - Malo</h3>
+                        <p>Егор Крид</p>
+                    </div>
+
+                    <span>🎵</span>
+
+                </div>
+
+            </div>
+
+            <!-- AUDIO FILE -->
+            <audio id="audioPlayer" preload="metadata">
+                <source
+                    src="Егор%20Крид%20-%20Malo.mp3"
+                    type="audio/mpeg">
+            </audio>
 
         </section>
 
@@ -276,6 +299,26 @@
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
+    <!-- BASIC AUDIO CONTROL -->
+    <script>
+        const audioPlayer = document.getElementById("audioPlayer");
+        const playBtn = document.getElementById("playBtn");
+
+        playBtn.addEventListener("click", function() {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playBtn.textContent = "⏸";
+            } else {
+                audioPlayer.pause();
+                playBtn.textContent = "▶";
+            }
+        });
+
+        audioPlayer.addEventListener("ended", function() {
+            playBtn.textContent = "▶";
+        });
+    </script>
 
 </body>
 </html>
