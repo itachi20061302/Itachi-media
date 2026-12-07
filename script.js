@@ -221,7 +221,7 @@ function openMovies() {
 }
 
 // ==============================
-// MUSIC LIST
+// MUSIC LIST + DOWNLOAD
 // ==============================
 
 function showMusicList() {
@@ -236,10 +236,15 @@ function showMusicList() {
                     type="button"
                     class="download-btn"
                     onclick="selectSong(${index})">
-
                     PLAY SONG ▶
-
                 </button>
+
+                <a
+                    class="download-btn"
+                    href="./${song.file}"
+                    download="${song.name}.mp3">
+                    ${translations[currentLanguage].download}
+                </a>
             </div>
         `;
     });
